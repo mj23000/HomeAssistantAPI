@@ -132,11 +132,11 @@ class ConfigEntry(BaseModel):
     supported_subentry_types: dict[str, dict[str, bool]]
     pref_disable_new_entities: bool
     pref_disable_polling: bool
-    disabled_by: ConfigEntryDisabler | None
-    reason: str | None
+    disabled_by: ConfigEntryDisabler | None = None
+    reason: str | None = None
     error_reason_translation_domain: str | None = None
-    error_reason_translation_key: str | None
-    error_reason_translation_placeholders: dict[str, Any] | None
+    error_reason_translation_key: str | None = None
+    error_reason_translation_placeholders: dict[str, Any] | None = None
     num_subentries: int
 
 
