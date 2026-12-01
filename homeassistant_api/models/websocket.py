@@ -5,6 +5,7 @@ from typing import Literal
 
 from .base import BaseModel
 from .base import DatetimeIsoField
+from .base import TranslationPlaceholders
 from .config_entries import ConfigEntryEvent
 from .states import Context
 
@@ -47,7 +48,7 @@ class Error(BaseModel):
     code: str
     message: str
     translation_key: str | None = None
-    translation_placeholders: dict[str, str] | None = None
+    translation_placeholders: TranslationPlaceholders | None = None
     translation_domain: str | None = None
 
 

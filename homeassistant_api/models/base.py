@@ -12,12 +12,16 @@ from typing_extensions import Self
 __all__ = (
     "BaseModel",
     "DatetimeIsoField",
+    "TranslationPlaceholders",
 )
 
 DatetimeIsoField = Annotated[
     datetime,
     PlainSerializer(lambda x: x.isoformat(), return_type=str, when_used="json"),
 ]
+
+# Home Assistant placeholder values are not guaranteed to be strings.
+TranslationPlaceholders = dict[str, Any]
 
 
 class BaseModel(PydanticBaseModel):

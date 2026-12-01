@@ -4,6 +4,7 @@ from enum import StrEnum
 from typing import Any
 
 from .base import BaseModel
+from .base import TranslationPlaceholders
 
 
 class FlowResultType(StrEnum):
@@ -45,7 +46,7 @@ class ConfigFlowContext(FlowContext):
     discovery_key: DiscoveryKey | None = None
     dismiss_protected: bool | None = None
     entry_id: str | None = None
-    title_placeholders: dict[str, str] | None = None
+    title_placeholders: TranslationPlaceholders | None = None
     unique_id: str | None = None
 
 
@@ -55,7 +56,7 @@ class FlowResult(BaseModel):
     context: ConfigFlowContext
     data_schema: Any | None = None
     data: dict[str, Any] | None = None
-    description_placeholders: dict[str, str] | None = None
+    description_placeholders: TranslationPlaceholders | None = None
     description: str | None = None
     errors: dict[str, str] | None = None
     extra: str | None = None
@@ -136,7 +137,7 @@ class ConfigEntry(BaseModel):
     reason: str | None = None
     error_reason_translation_domain: str | None = None
     error_reason_translation_key: str | None = None
-    error_reason_translation_placeholders: dict[str, Any] | None = None
+    error_reason_translation_placeholders: TranslationPlaceholders | None = None
     num_subentries: int
 
 

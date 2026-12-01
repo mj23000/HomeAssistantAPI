@@ -10,6 +10,7 @@ import pytest
 from homeassistant_api import AsyncClient
 from homeassistant_api import Client
 from homeassistant_api import Domain
+from homeassistant_api.models import websocket as ws_models
 from homeassistant_api.models.config_entries import ConfigEntry
 from homeassistant_api.models.config_entries import FlowResult
 from homeassistant_api.models.domains import BaseDomain
@@ -313,6 +314,20 @@ def test_parse_config_entry_without_nullable_fields() -> None:
     assert entry.error_reason_translation_placeholders is None
 
 
+def test_parse_flow_progress_with_non_string_placeholders() -> None:
+    flow = FlowResult.from_json(
+        {
+            "flow_id": "0123456789abcdef",
+            "handler": "demo",
+            "step_id": "confirm",
+            "context": {"source": "zeroconf", "title_placeholders": {"count": 2}},
+            "description_placeholders": {"count": 3},
+        },
+    )
+    assert flow.context.title_placeholders == {"count": 2}
+    assert flow.description_placeholders == {"count": 3}
+
+
 def test_parse_entity_registry_entry_2026_11() -> None:
     entry = EntityRegistryEntryExtended.from_json(_EXTENDED_ENTRY_2026_11)
     assert entry.has_entity_name is None
@@ -327,3 +342,17 @@ def test_parse_entity_registry_update_result_2026_11() -> None:
     assert result.entity_entry.entity_id == "sensor.sun_next_dawn"
     assert result.reload_delay == 30
     assert result.require_restart is False
+
+
+def test_parse_error_with_non_string_placeholders() -> None:
+    """Tests error responses accept non-string translation placeholders."""
+    error = ws_models.Error.model_validate(
+        {
+            "code": "invalid_info",
+            "message": "Invalid value",
+            "translation_key": "invalid_value",
+            "translation_placeholders": {"count": 3},
+            "translation_domain": "demo",
+        },
+    )
+    assert error.translation_placeholders == {"count": 3}
